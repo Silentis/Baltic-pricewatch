@@ -1,0 +1,8 @@
+name: Example 1C-Bitrix retailer
+domain: shop.example.lv
+engine: bitrix
+search_template: "https://shop.example.lv/search/?q={query}"
+country: LV
+channel: web
+enabled: false
+delay_ms: 2000
