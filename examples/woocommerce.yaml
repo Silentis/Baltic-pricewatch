@@ -1,0 +1,8 @@
+name: Example WooCommerce retailer
+domain: shop.example.lv
+engine: woocommerce
+search_template: "https://shop.example.lv/?s={query}&post_type=product"
+country: LV
+channel: web
+enabled: false
+delay_ms: 1800
