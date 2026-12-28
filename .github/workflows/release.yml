@@ -1,0 +1,45 @@
+name: Windows sidecar release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag to publish (for example v0.1.2)"
+        required: true
+        default: "v0.1.2"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+          cache: true
+      - name: Test
+        shell: pwsh
+        run: |
+          go test ./...
+          go vet ./...
+      - name: Build static Windows x64 sidecar
+        shell: pwsh
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: go build -trimpath -ldflags="-s -w" -o pricewatch.exe ./cmd/pricewatch
+      - name: Publish executable to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+          name: Baltic PriceWatch ${{ github.event_name == 'workflow_dispatch' && inputs.tag_name || github.ref_name }}
+          target_commitish: main
+          files: pricewatch.exe
+          fail_on_unmatched_files: true
+          generate_release_notes: true
