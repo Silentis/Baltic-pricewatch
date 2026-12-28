@@ -1,9 +1,9 @@
 name: "prof.lv"
 domain: "prof.lv"
-engine: generic
+engine: magento2
 country: LV
 channel: web
-enabled: false
-delay_ms: 2000
-# Add the retailer's verified search_template after checking its live search route.
-# This manifest is intentionally disabled until the canary passes.
+enabled: true
+delay_ms: 1200
+search_template: "https://prof.lv/lv/catalogsearch/result/?q={query}"
+# Live runs require at least 1 second between requests to avoid HTTP 429.

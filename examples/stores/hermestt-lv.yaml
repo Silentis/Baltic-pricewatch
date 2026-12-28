@@ -1,9 +1,9 @@
 name: "hermestt.lv"
 domain: "hermestt.lv"
-engine: generic
+engine: bitrix
 country: LV
 channel: web
-enabled: false
-delay_ms: 2000
-# Add the retailer's verified search_template after checking its live search route.
-# This manifest is intentionally disabled until the canary passes.
+enabled: true
+delay_ms: 1500
+search_template: "https://www.hermestt.lv/catalog/?q={query}"
+# /lv/search/?q= returned 404 in live runs.

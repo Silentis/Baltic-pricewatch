@@ -1,9 +1,9 @@
 name: "kursi.lv"
 domain: "kursi.lv"
-engine: generic
+engine: magento2
 country: LV
 channel: web
-enabled: false
-delay_ms: 2000
-# Add the retailer's verified search_template after checking its live search route.
-# This manifest is intentionally disabled until the canary passes.
+enabled: true
+delay_ms: 2500
+search_template: "https://www.kursi.lv/lv/catalogsearch/result/?q={query}"
+# Rate-sensitive; intermittent 403 observed. Keep conservative pacing.

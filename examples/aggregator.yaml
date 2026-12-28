@@ -1,0 +1,8 @@
+name: Example Baltic price aggregator
+domain: aggregator.example
+engine: aggregator
+search_template: "https://aggregator.example/search?q={query}"
+country: LV
+channel: aggregator
+enabled: false
+delay_ms: 2500

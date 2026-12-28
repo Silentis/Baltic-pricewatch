@@ -1,0 +1,56 @@
+name: Go CI and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+          cache: true
+      - run: go test ./...
+      - run: go vet ./...
+      - run: go build -trimpath -o /tmp/pricewatch ./cmd/pricewatch
+
+  release-linux:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+          cache: true
+      - run: GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o pricewatch ./cmd/pricewatch
+      - run: tar -czf Baltic-PriceWatch-linux-amd64.tar.gz pricewatch
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: Baltic-PriceWatch-linux-amd64.tar.gz
+
+  release-windows:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+          cache: true
+      - run: go build -trimpath -ldflags="-s -w" -o pricewatch.exe ./cmd/pricewatch
+      - run: Compress-Archive -Path pricewatch.exe -DestinationPath Baltic-PriceWatch-windows-amd64.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: Baltic-PriceWatch-windows-amd64.zip

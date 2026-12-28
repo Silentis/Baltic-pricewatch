@@ -5,4 +5,4 @@ search_template: "https://shop.example.lv/search/?q={query}"
 country: LV
 channel: web
 enabled: false
-delay_ms: 2000
+delay_ms: 1800

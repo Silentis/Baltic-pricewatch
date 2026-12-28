@@ -1,0 +1,23 @@
+BALTIC PRICEWATCH 0.1.0
+
+WINDOWS X64
+1. Extract this folder somewhere local (not inside Program Files).
+2. Run setup.bat once. It creates the initial workspace.
+
+LINUX X64
+1. Extract the .tar.gz folder somewhere writable.
+2. Open a terminal in that folder and run: chmod +x pricewatch && ./pricewatch init
+
+FIRST RUN (both platforms)
+1. Put the client's Cenas 2026.xlsx in this folder, or note its full path.
+2. Run: pricewatch.exe import-products --file "Cenas 2026.xlsx" (Linux: ./pricewatch import-products --file "Cenas 2026.xlsx").
+3. Copy a suitable manifest from examples/ into config/stores/, edit its domain/search route, and set enabled: true.
+4. Set a real contact email in config/app.yaml under user_agent.
+5. Run pricewatch.exe check (Linux: ./pricewatch check). Do not proceed while a store reports access restricted, config error or an unexplained parser warning.
+6. Run pricewatch.exe discover (Linux: ./pricewatch discover) after store routes are verified. Review reports/discovery-review.csv.
+7. Confirm exact product URLs, then use run-daily.bat on Windows or use ./run-daily.sh on Linux.
+
+The generated data/products.csv is a headers-only template. examples/products.sample.csv contains a demo row for testing only; do not treat it as the client catalogue.
+The example store manifests are disabled and mostly use example.* domains. The Salidzini manifest is experimental and also disabled.
+
+See README.md and docs/CLIENT_HANDOFF.md for details and known limitations.

@@ -1,0 +1,8 @@
+name: Example Shopify retailer
+domain: shop.example.lt
+engine: shopify
+search_template: "https://shop.example.lt/search?q={query}&type=product"
+country: LT
+channel: web
+enabled: false
+delay_ms: 1800

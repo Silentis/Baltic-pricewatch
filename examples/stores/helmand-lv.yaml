@@ -1,9 +1,9 @@
 name: "helmand.lv"
 domain: "helmand.lv"
-engine: generic
+engine: shopify
 country: LV
 channel: web
-enabled: false
-delay_ms: 2000
-# Add the retailer's verified search_template after checking its live search route.
-# This manifest is intentionally disabled until the canary passes.
+enabled: true
+delay_ms: 250
+search_template: "https://www.helmand.lv/search/suggest.json?q={query}&resources[type]=product&resources[limit]=15"
+# Do not use /products.json: live runs returned HTTP 429.

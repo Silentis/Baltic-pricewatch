@@ -1,0 +1,10 @@
+/data/
+/reports/
+/dist/
+*.db
+*.db-shm
+*.db-wal
+*.jsonl
+*.tmp
+.DS_Store
+Thumbs.db

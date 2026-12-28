@@ -1,0 +1,8 @@
+name: Example OpenCart retailer
+domain: shop.example.lt
+engine: opencart
+search_template: "https://shop.example.lt/index.php?route=product/search&search={query}"
+country: LT
+channel: web
+enabled: false
+delay_ms: 1800

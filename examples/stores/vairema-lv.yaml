@@ -1,9 +1,9 @@
 name: "vairema.lv"
 domain: "vairema.lv"
-engine: generic
+engine: woocommerce
 country: LV
 channel: web
-enabled: false
-delay_ms: 2000
-# Add the retailer's verified search_template after checking its live search route.
-# This manifest is intentionally disabled until the canary passes.
+enabled: true
+delay_ms: 1000
+search_template: "https://vairema.lv/wp-json/wc/store/v1/products?search={query}&per_page=20"
+bulk_template: "https://vairema.lv/wp-json/wc/store/v1/products?per_page=100&page={page}"

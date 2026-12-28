@@ -1,0 +1,11 @@
+# Experimental public aggregator example. The search path is based on the
+# public Salidzini search URL pattern; run `pricewatch check` and inspect results
+# before enabling this in a production workspace.
+name: Salidzini.lv price-comparison search
+domain: www.salidzini.lv
+engine: aggregator
+search_template: "https://www.salidzini.lv/cena?q={query}"
+country: LV
+channel: aggregator
+enabled: false
+delay_ms: 2500

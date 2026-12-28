@@ -1,0 +1,8 @@
+name: Example PrestaShop retailer
+domain: shop.example.lv
+engine: prestashop
+search_template: "https://shop.example.lv/search?controller=search&s={query}"
+country: LV
+channel: web
+enabled: false
+delay_ms: 1800

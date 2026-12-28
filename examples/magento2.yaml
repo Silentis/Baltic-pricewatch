@@ -1,0 +1,8 @@
+name: Example Magento 2 retailer
+domain: shop.example.ee
+engine: magento2
+search_template: "https://shop.example.ee/catalogsearch/result/?q={query}"
+country: EE
+channel: web
+enabled: false
+delay_ms: 1800
