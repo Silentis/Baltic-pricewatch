@@ -1,0 +1,9 @@
+name: "prof.lv"
+domain: "prof.lv"
+engine: generic
+country: LV
+channel: web
+enabled: false
+delay_ms: 2000
+# Add the retailer's verified search_template after checking its live search route.
+# This manifest is intentionally disabled until the canary passes.
